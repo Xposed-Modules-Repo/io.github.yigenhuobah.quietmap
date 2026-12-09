@@ -2,8 +2,8 @@
 
 让高德地图安静下来的 LSPosed 模块：后台净化、数据层断源、收敛弹窗与统计上报。
 
-> 当前版本 **0.9.6**（2026-11-28，versionCode 27）。
-> 目标应用：**高德地图 17.03.0.2008**（`com.autonavi.minimap`）。
+> 当前版本 **0.9.7**（2026-12-09，versionCode 28）。
+> 目标应用：**高德地图 17.05.0.2005**（`com.autonavi.minimap`）。
 > 与高德地图官方无任何关联，仅供学习、研究和个人设备使用。
 
 **主平台**：[CodeFloe](https://codefloe.com/quiet-tools/quietmap) ｜ **项目主页**：[quiet-tools.codefloe.page](https://quiet-tools.codefloe.page/) ｜ **下载**：[Releases](https://codefloe.com/quiet-tools/quietmap/releases) ｜ **通知**：[Telegram](https://t.me/yigenhuobah) ｜ **反馈**：[Issues](https://codefloe.com/quiet-tools/quietmap/issues/new)
@@ -17,7 +17,7 @@
 
 | 项 | 值 |
 |---|---|
-| 目标应用 | `com.autonavi.minimap` **17.03.0.2008** |
+| 目标应用 | `com.autonavi.minimap` **17.05.0.2005** |
 | 模块包名 | `io.github.yigenhuobah.quietmap` |
 | Xposed API | libxposed API 102（`minApiVersion=102` / `targetApiVersion=102`） |
 | 系统要求 | Android 10+（minSdk 29） |
@@ -26,17 +26,18 @@
 
 ## 多版本适配
 
-锚点表按宿主 `versionCode` 选择 profile；当前试点只有一个 profile（17.03.0.2008 / 170300），不追溯历史版本。每个 profile 声明自己挂载的全部锚点（mount id），设置页按当前宿主 profile 逐功能降级：宿主缺少某功能依赖的挂载点时该开关置灰并标注「当前宿主版本不可用」。
+锚点表按宿主 `versionCode` 选择 profile；当前维护最新 profile（17.05.0.2005 / 170500）及冻结基线（17.03.0.2008 / 170300），不追溯更早历史版本。每个 profile 声明自己挂载的全部锚点（mount id），设置页按当前宿主 profile 逐功能降级：宿主缺少某功能依赖的挂载点时该开关置灰并标注「当前宿主版本不可用」。
 
 <!-- BEGIN:VERSION_MATRIX -->
 | 宿主版本 | versionCode | 状态 | 可用功能数 | 缺失功能 |
 | --- | --- | --- | --- | --- |
-| 17.03.0.2008 | 170300 | 最新 | 22 | — |
+| 17.03.0.2008 | 170300 | 冻结 | 22 | — |
+| 17.05.0.2005 | 170500 | 最新 | 22 | — |
 <!-- END:VERSION_MATRIX -->
 
 ## 安装
 
-1. 安装 `quietmap-0.9.6.apk`。
+1. 安装 `quietmap-0.9.7.apk`。
 2. 在 LSPosed 管理器中启用「静途」，作用域勾选「高德地图」。
 3. 强制停止并重新打开高德地图。
 4. 打开模块 App，确认状态卡显示「已激活」。
